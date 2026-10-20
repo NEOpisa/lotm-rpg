@@ -1,0 +1,42 @@
+// Configuração do Cloudflare Worker + Durable Objects + assets do frontend.
+// Top-level = produção (deploy pelo Workers Builds / `npm run deploy:production`).
+// `env.staging` = ambiente separado (outro Worker, outros DOs, outro projeto Supabase).
+// Desenvolvimento local: `npm run dev` (usa .dev.vars, DOs locais em .wrangler/state).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lotm-rpg",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-10-01",
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./dist/web",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "CAMPAIGN_ROOM", "class_name": "CampaignRoom" }]
+  },
+  // SQLite-backed Durable Objects (disponível no plano Workers Free)
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["CampaignRoom"] }],
+  "vars": {
+    "ENVIRONMENT": "production",
+    // Valores PÚBLICOS. Segredos vão por `wrangler secret put` ou no dashboard:
+    //   SUPABASE_SECRET_KEY (obrigatório), SUPABASE_JWT_SECRET (opcional, HS256 legado)
+    "SUPABASE_URL": "https://SEU-PROJETO.supabase.co",
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_SUBSTITUA"
+  },
+  "env": {
+    "staging": {
+      "name": "lotm-rpg-staging",
+      "durable_objects": {
+        "bindings": [{ "name": "CAMPAIGN_ROOM", "class_name": "CampaignRoom" }]
+      },
+      "vars": {
+        "ENVIRONMENT": "staging",
+        "SUPABASE_URL": "https://SEU-PROJETO-STAGING.supabase.co",
+        "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_SUBSTITUA"
+      }
+    }
+  }
+}
