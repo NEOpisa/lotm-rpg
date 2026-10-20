@@ -23,8 +23,8 @@
     "ENVIRONMENT": "production",
     // Valores PÚBLICOS. Segredos vão por `wrangler secret put` ou no dashboard:
     //   SUPABASE_SECRET_KEY (obrigatório), SUPABASE_JWT_SECRET (opcional, HS256 legado)
-    "SUPABASE_URL": "https://SEU-PROJETO.supabase.co",
-    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_SUBSTITUA"
+    "SUPABASE_URL": "https://wuqmocubyhfodgubcvjc.supabase.co",
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_-FExwD669Iaq7-s6wzOZxg_BAkwAQjG"
   },
   "env": {
     "staging": {
